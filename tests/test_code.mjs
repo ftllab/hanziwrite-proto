@@ -121,7 +121,7 @@ check('pages: every local src/href resolves to a file', missingRefs.length === 0
 const robots = read('robots.txt');
 check('robots.txt: allows all, points to sitemap', robots.includes('User-agent: *') && robots.includes('Allow: /') && robots.includes('Sitemap: https://ftllab.github.io/hanziwrite-proto/sitemap.xml'));
 const sitemap = read('sitemap.xml');
-check('sitemap.xml: three URLs, valid lastmod', (sitemap.match(/<loc>/g) || []).length === 3 && sitemap.includes('2026-12-26'));
+check('sitemap.xml: four URLs, valid lastmod', (sitemap.match(/<loc>/g) || []).length === 4 && sitemap.includes('2026-12-26'));
 let man = null;
 try { man = JSON.parse(read('manifest.webmanifest')); } catch (e) {}
 check('manifest: name, standalone, icons exist', !!man && man.name === 'HanziWrite' && man.display === 'standalone' && man.icons.every((i) => exists(i.src)));
