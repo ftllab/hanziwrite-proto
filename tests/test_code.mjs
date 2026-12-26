@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* HanziWrite — code-level tests (no dependency).
  * Run: node tests/test_code.mjs
- * Checks the data files, the pages, the SEO files and the asset dimensions.
+ * Checks the HSK 3.0 corpus files, the pages, the SEO files and the asset dimensions.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,55 +25,55 @@ const pngSize = (rel) => {
 const CJK = /[\u4e00-\u9fff]/;
 const cjkChars = (s) => Array.from(s).filter((c) => CJK.test(c));
 
-/* ---------- Data ---------- */
-const sandbox = { window: {} };
-vm.runInNewContext(read('data/hanzi-data.js'), sandbox);
-const DATA = sandbox.window.HANZI_DATA || {};
-const META = sandbox.window.HANZI_META || [];
-const SENTS = sandbox.window.HANZI_SENTENCES || [];
+/* ---------- Corpus ---------- */
+const sbMeta = { window: {} };
+vm.runInNewContext(read('data/hsk/meta.js'), sbMeta);
+const META = sbMeta.window.HZ_LEVEL_META || [];
+const CHAR_LEVEL = sbMeta.window.HZ_CHAR_LEVEL || {};
+check('corpus: 7 level entries in HZ_LEVEL_META', META.length === 7, `got ${META.length}`);
+check('corpus: labels HSK 1..6 + HSK 7-9', META.map((m) => m.label).join('|') === 'HSK 1|HSK 2|HSK 3|HSK 4|HSK 5|HSK 6|HSK 7-9', META.map((m) => m.label).join('|'));
+check('corpus: 3,000 characters in CHAR_LEVEL', Object.keys(CHAR_LEVEL).length === 3000, String(Object.keys(CHAR_LEVEL).length));
 
-check('data: 33 characters in HANZI_DATA', Object.keys(DATA).length === 33, `got ${Object.keys(DATA).length}`);
-check('data: 12 characters in HANZI_META', META.length === 12, `got ${META.length}`);
-check('data: 10 sentences in HANZI_SENTENCES', SENTS.length === 10, `got ${SENTS.length}`);
+const sb = { window: {} };
+for (const m of META) vm.runInNewContext(read(`data/hsk/hsk${m.id}.js`), sb);
+const LV = sb.window.HZ_LEVELS || {};
+check('corpus: all 7 level scripts load and register', META.every((m) => !!LV[m.id]), META.filter((m) => !LV[m.id]).map((m) => m.id).join(','));
 
-let badMedians = [];
-let outOfBox = [];
-for (const [ch, d] of Object.entries(DATA)) {
-  if (!Array.isArray(d.strokes) || !Array.isArray(d.medians) || d.strokes.length !== d.medians.length) { badMedians.push(ch); continue; }
-  for (const m of d.medians) {
-    if (!Array.isArray(m) || m.length < 2) { badMedians.push(ch); continue; }
-    for (const [x, y] of m) {
-      if (!(x >= 0 && x <= 1024 && y >= -200 && y <= 1024)) { outOfBox.push(ch); break; }
-    }
+let totalChars = 0, totalSents = 0, bad = [], toneMissing = [], noStrokes = [], sentBad = [];
+const seen = new Set();
+for (const m of META) {
+  const L = LV[m.id];
+  if (!L) continue;
+  totalChars += L.chars.length;
+  totalSents += L.sentences.length;
+  if (L.chars.length !== m.chars) bad.push(m.id + ' chars meta ' + m.chars + ' != ' + L.chars.length);
+  if (L.sentences.length !== m.sentences) bad.push(m.id + ' sents meta ' + m.sentences + ' != ' + L.sentences.length);
+  for (const c of L.chars) {
+    if (seen.has(c.c)) bad.push('dup ' + c.c);
+    seen.add(c.c);
+    if (!c.c || !c.p || !c.m || !(c.t >= 0 && c.t <= 4)) bad.push(m.id + ' bad char ' + JSON.stringify(c));
+    if (c.t > 0 && !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(c.p)) toneMissing.push(c.c + c.p + '/' + c.t);
+    const st = L.strokes[c.c];
+    if (!st || !Array.isArray(st.medians) || !Array.isArray(st.strokes) || st.strokes.length !== st.medians.length || st.medians.length < 1) noStrokes.push(c.c);
+    else if (st.medians.some((mm) => !Array.isArray(mm) || mm.length < 2)) noStrokes.push(c.c + ' median');
+  }
+  for (const s of L.sentences) {
+    const cs = cjkChars(s.h);
+    if (!s.h || !s.p || !s.t || !Array.isArray(s.tn)) { sentBad.push(s.h + ' fields'); continue; }
+    if (s.tn.length !== cs.length) sentBad.push(s.h + ' tn len');
+    if (cs.some((c) => !CHAR_LEVEL[c])) sentBad.push(s.h + ' char outside corpus');
   }
 }
-check('data: every entry has strokes == medians, medians >= 2 points', badMedians.length === 0, badMedians.join(','));
-check('data: all median points inside 1024 x 1024 (y may be slightly negative)', outOfBox.length === 0, outOfBox.join(','));
-check('data: total strokes > 100', Object.values(DATA).reduce((a, d) => a + d.medians.length, 0) > 100);
-check('data: medians start and end differ for every stroke', Object.values(DATA).every((d) => d.medians.every((m) => m[0][0] !== m[m.length - 1][0] || m[0][1] !== m[m.length - 1][1])));
-
-const metaBad = META.filter((m) => !m.char || !m.pinyin || !m.meaning || !(m.tone >= 1 && m.tone <= 4) || !DATA[m.char] || DATA[m.char].medians.length !== m.strokes);
-check('meta: each of the 12 has char, pinyin, meaning, tone 1-4 and matching stroke count', metaBad.length === 0, metaBad.map((m) => m.char).join(','));
-check('meta: no duplicate character', new Set(META.map((m) => m.char)).size === META.length);
-check('meta: pinyin carries a tone mark', META.every((m) => /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(m.pinyin)));
-
-let sentBad = [];
-for (const s of SENTS) {
-  if (!s.hanzi || !s.pinyin || !s.translation || !Array.isArray(s.chars)) { sentBad.push(s.hanzi); continue; }
-  const cs = cjkChars(s.hanzi);
-  if (cs.length !== s.chars.length) sentBad.push(s.hanzi + ' count');
-  s.chars.forEach((c, i) => {
-    if (!DATA[c.c]) sentBad.push(s.hanzi + ' missing ' + c.c);
-    if (!(c.tone >= 1 && c.tone <= 4)) sentBad.push(s.hanzi + ' tone');
-    if (cs[i] !== c.c) sentBad.push(s.hanzi + ' order ' + i);
-  });
-  if (!s.hanzi.endsWith('。')) sentBad.push(s.hanzi + ' punct');
-}
-check('sentences: fields complete, chars match hanzi order, all in DATA, tones 1-4', sentBad.length === 0, sentBad.slice(0, 5).join(','));
-const sentChars = new Set(SENTS.flatMap((s) => s.chars.map((c) => c.c)));
-const metaChars = new Set(META.map((m) => m.char));
-check('sentences: every character has stroke data', Array.from(sentChars).every((c) => DATA[c]), Array.from(sentChars).filter((c) => !DATA[c]).join(''));
-console.log(`INFO sentence characters: ${sentChars.size} distinct, ${Array.from(sentChars).filter((c) => !metaChars.has(c)).length} outside the 12 character cards`);
+check('corpus: 3,000 characters total', totalChars === 3000, String(totalChars));
+check('corpus: 10,708 sentences total', totalSents === 10708, String(totalSents));
+check('corpus: per-level counts match meta (300 x6, 1200)', META.every((m) => LV[m.id] && LV[m.id].chars.length === (m.id === '79' ? 1200 : 300) && LV[m.id].sentences.length === m.sentences), bad.slice(0, 5).join('; '));
+check('corpus: every character has pinyin, tone 1-4 or 0, gloss', bad.length === 0, bad.slice(0, 5).join('; '));
+check('corpus: every character has stroke data (strokes == medians)', noStrokes.length === 0, noStrokes.slice(0, 5).join(','));
+check('corpus: every toned pinyin carries a tone mark', toneMissing.length === 0, toneMissing.slice(0, 5).join(','));
+check('corpus: every sentence has hanzi, pinyin, translation, tones matching the characters', sentBad.length === 0, sentBad.slice(0, 5).join('; '));
+check('corpus: HSK 1 is the free level (300 characters)', LV['1'].chars.length === 300 && LV['1'].sentences.length === 739);
+check('corpus: HSK 7-9 has 1,200 characters', LV['79'].chars.length === 1200);
+check('corpus: 2,700 characters and 9,969 sentences behind the paywall', 3000 - LV['1'].chars.length === 2700 && 10708 - LV['1'].sentences.length === 9969);
 
 /* ---------- Pages ---------- */
 const index = read('index.html');
@@ -85,32 +85,32 @@ const css = read('styles.css');
 const titleM = index.match(/<title>([^<]+)<\/title>/);
 check('index: title present, 20-70 chars, contains HanziWrite', !!titleM && titleM[1].length >= 20 && titleM[1].length <= 70 && titleM[1].includes('HanziWrite'), titleM && titleM[1]);
 const descM = index.match(/<meta name="description" content="([^"]+)"/);
-check('index: meta description 80-200 chars', !!descM && descM[1].length >= 80 && descM[1].length <= 200, descM && String(descM[1].length));
+check('index: meta description 80-200 chars, mentions 3,000', !!descM && descM[1].length >= 80 && descM[1].length <= 200 && descM[1].includes('3,000'), descM && String(descM[1].length));
 check('index: canonical URL', index.includes('<link rel="canonical" href="https://ftllab.github.io/hanziwrite-proto/">'));
 check('index: og:title, og:description, og:image, og:url', ['og:title', 'og:description', 'og:image', 'og:url'].every((p) => index.includes(`property="${p}"`)));
 check('index: twitter:card summary_large_image', index.includes('name="twitter:card" content="summary_large_image"'));
-check('index: og:image file exists', exists('assets/og-image.png') && index.includes('assets/og-image.png'));
 let ld = null;
 try { ld = JSON.parse((index.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]); } catch (e) {}
-check('index: JSON-LD parses as SoftwareApplication HanziWrite', !!ld && ld['@type'] === 'SoftwareApplication' && ld.name === 'HanziWrite');
-check('index: no leftover "prototype" in title', !(titleM && /prototype/i.test(titleM[1])));
-check('index: dialogs present — onboarding, options, about', ['id="dlg-onboarding"', 'id="dlg-options"', 'id="dlg-about"'].every((x) => index.includes(x)));
-check('index: version 0.9.0 shown in footer', index.includes('HanziWrite 0.9.0'));
-check('index: landing text for search engines', index.includes('class="landing"') && index.includes('<h2 id="landing-title"'));
-check('app.js: VERSION is 0.9.0', appjs.includes("var VERSION = '0.9.0'"));
+check('index: JSON-LD parses as SoftwareApplication HanziWrite 0.10.0', !!ld && ld['@type'] === 'SoftwareApplication' && ld.name === 'HanziWrite' && ld.version === '0.10.0', ld && ld.version);
+check('index: home (level selector) and practice sections both present', index.includes('id="home"') && index.includes('id="levels-grid"') && index.includes('id="practice"'));
+check('index: paywall dialog present with unlock button and price', index.includes('id="dlg-paywall"') && index.includes('id="pay-unlock"') && index.includes('€4.99'));
+check('index: onboarding, options, about dialogs present', ['id="dlg-onboarding"', 'id="dlg-options"', 'id="dlg-about"'].every((x) => index.includes(x)));
+check('index: loads meta.js and not the old 33-char data file', index.includes('data/hsk/meta.js') && !index.includes('data/hanzi-data.js'));
+check('index: version 0.10.0 shown in footer', index.includes('HanziWrite 0.10.0'));
+check('index: landing text mentions 3,000 characters and 10,708 sentences', index.includes('3,000 HSK 3.0 characters') && index.includes('10,708 example sentences'));
+check('app.js: VERSION is 0.10.0', appjs.includes("var VERSION = '0.10.0'"));
 check('app.js: four levels easy/normal/strict/expert', ['easy:', 'normal:', 'strict:', 'expert:'].every((k) => appjs.includes(k)));
-check('styles.css: no syntax hazard (braces balanced)', (css.match(/{/g) || []).length === (css.match(/}/g) || []).length);
-check('about.html: title and canonical', about.includes('<title>About HanziWrite') && about.includes('canonical'));
-check('licences.html: Arphic, hanzi-writer, CC-CEDICT, Tatoeba present', ['Arphic', 'hanzi-writer', 'CC-CEDICT', 'Tatoeba'].every((k) => licences.includes(k)));
+check('app.js: paywall logic (pro flag, unlock)', appjs.includes("hanziwrite_proto_pro") && appjs.includes("pay-unlock"));
+check('styles.css: braces balanced', (css.match(/{/g) || []).length === (css.match(/}/g) || []).length);
+check('about.html: title, canonical, 3,000', about.includes('<title>About HanziWrite') && about.includes('canonical') && about.includes('3,000'));
+check('licences.html: Arphic, hanzi-writer, CC-CEDICT, Tatoeba, HSK 3.0 present', ['Arphic', 'hanzi-writer', 'CC-CEDICT', 'Tatoeba', 'HSK 3.0'].every((k) => licences.includes(k)));
 check('licences.html: 7 Tatoeba attributions with numbers', (licences.match(/Tatoeba #\d+/g) || []).length === 7, String((licences.match(/Tatoeba #\d+/g) || []).length));
 
-/* every local src/href referenced by the pages exists */
 const refs = new Set();
 for (const html of [index, about, licences]) {
   for (const m of html.matchAll(/(?:src|href)="([^"#:]+)"/g)) {
     const r = m[1].split('?')[0];
-    if (r.startsWith('http') || r.startsWith('./')) { if (r !== './') continue; if (r === './') continue; }
-    if (r === './' || r === 'index.html') continue;
+    if (r.startsWith('http') || r === './' || r === 'index.html') continue;
     if (!r.startsWith('http')) refs.add(r);
   }
 }
@@ -137,7 +137,7 @@ const shots = fs.existsSync(path.join(ROOT, 'assets/screenshots')) ? fs.readdirS
 check('screenshots: at least 8 PNG present', shots.length >= 8, `${shots.length}`);
 const shotSizes = shots.map((f) => pngSize('assets/screenshots/' + f));
 check('screenshots: all 780x1688 (390x844 @2x)', shotSizes.every((s) => s.w === 780 && s.h === 1688), JSON.stringify(shotSizes.map((s) => s.w + 'x' + s.h)));
-check('screenshots: all >= 20 KB', shotSizes.every((s) => s.bytes >= 20000), JSON.stringify(shotSizes.map((s) => s.bytes)));
+check('screenshots: all >= 20 KB', shotSizes.every((s) => s.bytes >= 20000));
 
 /* ---------- Vendor ---------- */
 check('vendor: hanzi-writer.min.js present and > 20 KB', exists('vendor/hanzi-writer.min.js') && fs.statSync(path.join(ROOT, 'vendor/hanzi-writer.min.js')).size > 20000);

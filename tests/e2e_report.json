@@ -1,6 +1,6 @@
 {
-  "total": 75,
-  "passed": 75,
+  "total": 92,
+  "passed": 92,
   "failed": 0,
   "results": [
     {
@@ -69,6 +69,21 @@
       "detail": ""
     },
     {
+      "name": "http 200: /data/hsk/meta.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /data/hsk/hsk1.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /data/hsk/hsk79.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "robots.txt references sitemap",
       "pass": true,
       "detail": ""
@@ -104,11 +119,6 @@
       "detail": ""
     },
     {
-      "name": "fresh state: 一, normal level, not onboarded",
-      "pass": true,
-      "detail": ""
-    },
-    {
       "name": "onboarding next -> step 2",
       "pass": true,
       "detail": ""
@@ -134,37 +144,67 @@
       "detail": ""
     },
     {
-      "name": "dialog closed after onboarding, quiz ready",
+      "name": "after onboarding: home screen, no level loaded",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "quick level button sets Normal",
+      "name": "home shows 7 level cards",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "aria-pressed reflects level",
+      "name": "HSK 1 is unlocked, HSK 2-9 are locked",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "touch stroke 一 accepted, char done",
+      "name": "home note sells the unlock",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "message after 一",
+      "name": "tapping a locked level opens the paywall",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "bar at 100%",
+      "name": "paywall names the level and the price",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "Next button visible",
+      "name": "closing the paywall stays on home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "HSK 1 opens: 300 characters",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "first character is 爱 with pinyin, gloss, tone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "level label and progress shown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: 爱 completed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Next character button visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "progress 1 / 300 written",
       "pass": true,
       "detail": ""
     },
@@ -174,17 +214,17 @@
       "detail": ""
     },
     {
-      "name": "Next moves to 二",
+      "name": "Next moves to the second character (八)",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "wrong stroke refused, message",
+      "name": "wrong stroke refused with message",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "wrong stroke leaves quiz at stroke 0",
+      "name": "wrong stroke leaves the quiz at stroke 0",
       "pass": true,
       "detail": ""
     },
@@ -199,7 +239,7 @@
       "detail": ""
     },
     {
-      "name": "animation returns to quiz",
+      "name": "animation returns to the quiz",
       "pass": true,
       "detail": ""
     },
@@ -209,12 +249,12 @@
       "detail": ""
     },
     {
-      "name": "Easy accepts half stroke",
+      "name": "Easy accepts a half stroke",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "Expert refuses half stroke",
+      "name": "Expert refuses a half stroke",
       "pass": true,
       "detail": ""
     },
@@ -224,12 +264,7 @@
       "detail": ""
     },
     {
-      "name": "options radio reflects current level",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "tone checkbox checked by default",
+      "name": "options radio reflects the current level",
       "pass": true,
       "detail": ""
     },
@@ -249,7 +284,7 @@
       "detail": ""
     },
     {
-      "name": "after reload: no onboarding",
+      "name": "after reload: no onboarding, home screen",
       "pass": true,
       "detail": ""
     },
@@ -264,7 +299,7 @@
       "detail": ""
     },
     {
-      "name": "after reload: done set kept",
+      "name": "after reload: progress kept (1 / 300)",
       "pass": true,
       "detail": ""
     },
@@ -274,12 +309,47 @@
       "detail": ""
     },
     {
-      "name": "reset progress clears storage",
+      "name": "Sentences tab: 739 sentences, first one 我爱我的家人。",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "reset leaves no done dot",
+      "name": "sentence first message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence keeps every character visible (no masking)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence completed by touch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Next sentence button visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Next sentence moves on",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rotation keeps the mode and no JS error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset progress clears storage",
       "pass": true,
       "detail": ""
     },
@@ -294,7 +364,7 @@
       "detail": ""
     },
     {
-      "name": "about dialog opens with data/licence text",
+      "name": "about dialog opens with licence text",
       "pass": true,
       "detail": ""
     },
@@ -304,47 +374,57 @@
       "detail": ""
     },
     {
-      "name": "Sentences tab: sentence 你好。",
+      "name": "back to home",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "sentence first message",
+      "name": "HSK 3 locked -> paywall",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "sentence keeps both characters visible (no masking)",
+      "name": "unlock sets pro and opens HSK 3",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "sentence advances to 好",
+      "name": "HSK 3 has 300 characters after unlock",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "sentence complete message",
+      "name": "pro flag saved",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "sentence done saved",
+      "name": "home: all levels unlocked",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "Next sentence button visible",
+      "name": "home note thanks the purchase",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "Next sentence -> 请坐。",
+      "name": "HSK 7-9 opens with 1,200 characters",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "rotation keeps sentence and no JS error",
+      "name": "HSK 7-9 label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reload: pro persisted, home shows unlocked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reload: HSK 2 opens without paywall",
       "pass": true,
       "detail": ""
     },
@@ -369,6 +449,11 @@
       "detail": ""
     },
     {
+      "name": "licences page: documents the HSK 3.0 list",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "about page: h1 and content",
       "pass": true,
       "detail": ""
@@ -379,5 +464,5 @@
       "detail": ""
     }
   ],
-  "when": "2026-12-26 17:55:24"
+  "when": "2026-12-26 18:28:37"
 }

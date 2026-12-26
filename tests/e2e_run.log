@@ -11,6 +11,9 @@ PASS http 200: /assets/icon-512.png
 PASS http 200: /assets/apple-touch-icon.png
 PASS http 200: /assets/favicon.svg
 PASS http 200: /assets/favicon-32.png
+PASS http 200: /data/hsk/meta.js
+PASS http 200: /data/hsk/hsk1.js
+PASS http 200: /data/hsk/hsk79.js
 PASS robots.txt references sitemap
 PASS sitemap.xml has 3 urls
 PASS manifest parses, standalone, 2+ icons
@@ -18,60 +21,74 @@ PASS page title
 PASS no horizontal overflow on 390x844
 PASS onboarding opens on fresh visit
 PASS onboarding step 1 visible, step 2 hidden
-PASS fresh state: 一, normal level, not onboarded
 PASS onboarding next -> step 2
 PASS onboarding next -> step 3, button says Start writing
 PASS onboarding level pick sets Expert
 PASS onboarding closes, flag saved
 PASS level persisted to localStorage
-PASS dialog closed after onboarding, quiz ready
-PASS quick level button sets Normal
-PASS aria-pressed reflects level
-PASS touch stroke 一 accepted, char done
-PASS message after 一
-PASS bar at 100%
-PASS Next button visible
+PASS after onboarding: home screen, no level loaded
+PASS home shows 7 level cards
+PASS HSK 1 is unlocked, HSK 2-9 are locked
+PASS home note sells the unlock
+PASS tapping a locked level opens the paywall
+PASS paywall names the level and the price
+PASS closing the paywall stays on home
+PASS HSK 1 opens: 300 characters
+PASS first character is 爱 with pinyin, gloss, tone
+PASS level label and progress shown
+PASS touch: 爱 completed
+PASS Next character button visible
+PASS progress 1 / 300 written
 PASS done flag saved
-PASS Next moves to 二
-PASS wrong stroke refused, message
-PASS wrong stroke leaves quiz at stroke 0
+PASS Next moves to the second character (八)
+PASS wrong stroke refused with message
+PASS wrong stroke leaves the quiz at stroke 0
 PASS Hint button message
 PASS Stroke order animation starts
-PASS animation returns to quiz
+PASS animation returns to the quiz
 PASS backwards stroke refused with its own message
-PASS Easy accepts half stroke
-PASS Expert refuses half stroke
+PASS Easy accepts a half stroke
+PASS Expert refuses a half stroke
 PASS options dialog opens
-PASS options radio reflects current level
-PASS tone checkbox checked by default
+PASS options radio reflects the current level
 PASS tone colours off -> body.mono
 PASS toneColor() returns ink when off
 PASS tone setting saved
-PASS after reload: no onboarding
+PASS after reload: no onboarding, home screen
 PASS after reload: level and tone persisted
 PASS after reload: mono class restored
-PASS after reload: done set kept
+PASS after reload: progress kept (1 / 300)
 PASS tone colours back on
+PASS Sentences tab: 739 sentences, first one 我爱我的家人。
+PASS sentence first message
+PASS sentence keeps every character visible (no masking)
+PASS sentence completed by touch
+PASS sentence saved
+PASS Next sentence button visible
+PASS Next sentence moves on
+PASS rotation keeps the mode and no JS error
 PASS reset progress clears storage
-PASS reset leaves no done dot
 PASS Replay the tour reopens onboarding at step 1
 PASS Skip closes onboarding
-PASS about dialog opens with data/licence text
+PASS about dialog opens with licence text
 PASS about dialog links to licences page
-PASS Sentences tab: sentence 你好。
-PASS sentence first message
-PASS sentence keeps both characters visible (no masking)
-PASS sentence advances to 好
-PASS sentence complete message
-PASS sentence done saved
-PASS Next sentence button visible
-PASS Next sentence -> 请坐。
-PASS rotation keeps sentence and no JS error
+PASS back to home
+PASS HSK 3 locked -> paywall
+PASS unlock sets pro and opens HSK 3
+PASS HSK 3 has 300 characters after unlock
+PASS pro flag saved
+PASS home: all levels unlocked
+PASS home note thanks the purchase
+PASS HSK 7-9 opens with 1,200 characters
+PASS HSK 7-9 label
+PASS reload: pro persisted, home shows unlocked
+PASS reload: HSK 2 opens without paywall
 PASS every button has a visible name or aria-label
 PASS licences page: title
 PASS licences page: Arphic text loaded from file
 PASS licences page: 7 Tatoeba attributions
+PASS licences page: documents the HSK 3.0 list
 PASS about page: h1 and content
 PASS no JS errors or console errors during the whole run
 
-75 passed, 0 failed
+92 passed, 0 failed

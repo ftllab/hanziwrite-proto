@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>HanziWrite — learn to write Chinese characters, stroke by stroke</title>
-<meta name="description" content="Practise Chinese handwriting with a real stroke check: order, direction and shape. 12 HSK 1 characters and 10 short sentences, tone colours, four levels from Easy to Expert. Free.">
+<meta name="description" content="Practise Chinese handwriting with a real stroke check: order, direction and shape. 3,000 HSK 3.0 characters and 10,708 sentences, tone colours, four recognition levels. HSK 1 free.">
 <link rel="canonical" href="https://ftllab.github.io/hanziwrite-proto/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f6f1e6">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HanziWrite">
 <meta property="og:title" content="HanziWrite — learn to write Chinese characters, stroke by stroke">
-<meta property="og:description" content="Write Chinese characters by hand and get every stroke checked — order, direction, shape. 12 HSK 1 characters and 10 short sentences, free on the web.">
+<meta property="og:description" content="Write Chinese characters by hand and get every stroke checked — order, direction, shape. 3,000 HSK 3.0 characters and 10,708 sentences.">
 <meta property="og:url" content="https://ftllab.github.io/hanziwrite-proto/">
 <meta property="og:image" content="https://ftllab.github.io/hanziwrite-proto/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -38,14 +38,14 @@
   "@type": "SoftwareApplication",
   "name": "HanziWrite",
   "url": "https://ftllab.github.io/hanziwrite-proto/",
-  "description": "Handwriting trainer for Chinese characters: stroke order, stroke direction and stroke shape checked as you write. 12 HSK 1 characters and 10 short sentences.",
+  "description": "Handwriting trainer for Chinese characters: stroke order, stroke direction and stroke shape checked as you write. 3,000 HSK 3.0 characters and 10,708 example sentences, four recognition levels.",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web",
   "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "creator": { "@type": "Organization", "name": "FTL Lab" },
-  "version": "0.9.0"
+  "version": "0.10.0"
 }
 </script>
 </head>
@@ -63,74 +63,89 @@
 </header>
 
 <main>
-  <section class="card" aria-live="polite">
-    <div class="tabs" role="tablist" aria-label="Practice mode">
-      <button id="tab-chars" class="tab active" role="tab" aria-selected="true">Characters</button>
-      <button id="tab-sentences" class="tab" role="tab" aria-selected="false">Sentences</button>
-    </div>
-
-    <div class="levels" id="levels" role="group" aria-label="Recognition strictness">
-      <span class="levels-label">Recognition</span>
-      <button type="button" class="lvl" data-level="easy">Easy</button>
-      <button type="button" class="lvl active" data-level="normal">Normal</button>
-      <button type="button" class="lvl" data-level="strict">Strict</button>
-      <button type="button" class="lvl" data-level="expert">Expert</button>
-    </div>
-
-    <div id="headword" class="headword">
-      <div class="reading"><span id="pinyin">yī</span><span class="sep">·</span><span id="meaning">One</span><span id="tonebadge" class="tonebadge">1st tone</span></div>
-      <h1 id="char" lang="zh">一</h1>
-    </div>
-
-    <div id="sentblock" class="sentblock" hidden>
-      <div id="sent-hanzi" class="sent-hanzi" lang="zh"></div>
-      <div class="sent-sub"><span id="sent-pinyin"></span><span class="sep">·</span><span id="sent-meaning"></span></div>
-    </div>
-
-    <div class="board" id="board">
-      <div id="writer"></div>
-    </div>
-
-    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-    <p id="message" class="message">Write the character, stroke by stroke.</p>
-
-    <div class="actions">
-      <button id="btn-animate" class="btn">Stroke order</button>
-      <button id="btn-hint" class="btn">Hint</button>
-      <button id="btn-reset" class="btn">Restart</button>
-    </div>
-    <button id="btn-next" class="btn primary" hidden>Next character →</button>
+  <section id="home" class="home" aria-labelledby="home-title">
+    <h2 id="home-title">Choose a level</h2>
+    <p class="home-sub">HSK 3.0 · 3,000 characters · 10,708 sentences</p>
+    <div id="levels-grid" class="levels-grid"></div>
+    <p class="home-note" id="home-note">HSK 1 is free. HSK 2–9 unlock with one purchase.</p>
   </section>
 
-  <nav id="chips" class="chips" aria-label="Characters"></nav>
+  <div id="practice" hidden>
+    <div class="crumb">
+      <button id="btn-back" type="button" class="linkbtn">← Levels</button>
+      <span id="lvl-label" class="crumb-label">HSK 1</span>
+      <span class="crumb-count" id="lvl-progress"></span>
+    </div>
 
-  <div class="legend" id="legend" aria-label="Tone colours">
-    <span style="color:#D32F2F">ā</span>
-    <span style="color:#A85D00">á</span>
-    <span style="color:#2E6B32">ǎ</span>
-    <span style="color:#1976D2">à</span>
-    <span style="color:#757575">a</span>
+    <section class="card" aria-live="polite">
+      <div class="tabs" role="tablist" aria-label="Practice mode">
+        <button id="tab-chars" class="tab active" role="tab" aria-selected="true">Characters</button>
+        <button id="tab-sentences" class="tab" role="tab" aria-selected="false">Sentences</button>
+      </div>
+
+      <div class="levels" id="levels" role="group" aria-label="Recognition strictness">
+        <span class="levels-label">Recognition</span>
+        <button type="button" class="lvl" data-level="easy">Easy</button>
+        <button type="button" class="lvl active" data-level="normal">Normal</button>
+        <button type="button" class="lvl" data-level="strict">Strict</button>
+        <button type="button" class="lvl" data-level="expert">Expert</button>
+      </div>
+
+      <div id="headword" class="headword">
+        <div class="reading"><span id="pinyin">yī</span><span class="sep">·</span><span id="meaning">One</span><span id="tonebadge" class="tonebadge">1st tone</span></div>
+        <h1 id="char" lang="zh">一</h1>
+      </div>
+
+      <div id="sentblock" class="sentblock" hidden>
+        <div id="sent-hanzi" class="sent-hanzi" lang="zh"></div>
+        <div class="sent-sub"><span id="sent-pinyin"></span><span class="sep">·</span><span id="sent-meaning"></span></div>
+      </div>
+
+      <div class="board" id="board">
+        <div id="writer"></div>
+      </div>
+
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <p id="message" class="message">Write the character, stroke by stroke.</p>
+
+      <div class="actions">
+        <button id="btn-animate" class="btn">Stroke order</button>
+        <button id="btn-hint" class="btn">Hint</button>
+        <button id="btn-reset" class="btn">Restart</button>
+      </div>
+      <button id="btn-next" class="btn primary" hidden>Next character →</button>
+    </section>
+
+    <nav id="chips" class="chips" aria-label="Characters"></nav>
+
+    <div class="legend" id="legend" aria-label="Tone colours">
+      <span style="color:#D32F2F">ā</span>
+      <span style="color:#A85D00">á</span>
+      <span style="color:#2E6B32">ǎ</span>
+      <span style="color:#1976D2">à</span>
+      <span style="color:#757575">a</span>
+    </div>
   </div>
 </main>
 
 <section class="landing" aria-labelledby="landing-title">
   <h2 id="landing-title">Learn to write Chinese characters, stroke by stroke</h2>
-  <p>HanziWrite is a handwriting trainer for Chinese characters. Pick a character, watch its stroke order, then write it on the grid with your finger or a pen. Every stroke is checked for order, direction and shape, so a wrong stroke is caught as it happens — not after the page is done.</p>
+  <p>HanziWrite is a handwriting trainer for Chinese characters. Pick a level, pick a character, watch its stroke order if you need to, then write it on the grid with your finger or a pen. Every stroke is checked for order, direction and shape, so a wrong stroke is caught as it happens — not after the page is done.</p>
   <h3>What is in this version</h3>
   <ul>
-    <li><strong>12 HSK 1 characters</strong> — 一 二 三 人 大 小 不 好 你 我 写 学</li>
-    <li><strong>10 short sentences</strong>, written one character at a time with the next character highlighted</li>
-    <li><strong>Tone colours</strong> — each character is read in the colour of its tone (1st red, 2nd amber, 3rd green, 4th blue)</li>
+    <li><strong>3,000 HSK 3.0 characters</strong> across nine levels — 300 per level for HSK 1–6, 1,200 for HSK 7–9</li>
+    <li><strong>10,708 example sentences</strong>, written one character at a time with the next character highlighted</li>
+    <li><strong>Tone colours</strong> — each character in the colour of its tone (1st red, 2nd amber, 3rd green, 4th blue)</li>
     <li><strong>Stroke order</strong> shown on demand, with a hint after a missed stroke</li>
     <li><strong>Four recognition levels</strong> — Easy, Normal, Strict, Expert</li>
-    <li>Works on a phone, tablet or computer — no account, no ads, no tracking</li>
+    <li>HSK 1 is free; HSK 2–9 unlock with one purchase. No account, no ads, no tracking</li>
   </ul>
   <h3>How the stroke check works</h3>
   <p>The check compares the stroke you draw with the reference stroke of the character: where it starts, where it ends, the order it comes in and the path it follows. Drawing a stroke backwards, out of order or in the wrong shape is refused with a message telling you why. Recognition does not use a camera or a model — it runs entirely in the browser.</p>
 </section>
 
 <footer class="foot">
-  HanziWrite 0.9.0 beta · 12 HSK 1 characters · 10 short sentences ·
+  HanziWrite 0.10.0 beta · 3,000 HSK 3.0 characters · 10,708 sentences ·
   <a href="licences.html">Licences</a> · <a href="about.html">About</a>
 </footer>
 
@@ -140,7 +155,7 @@
     <h2 id="ob-title">Write Chinese characters by hand</h2>
     <p>HanziWrite checks every stroke you draw — order, direction and shape — the way a teacher would.</p>
     <ul class="ob-list">
-      <li>12 HSK 1 characters and 10 short sentences</li>
+      <li>3,000 HSK 3.0 characters and 10,708 sentences</li>
       <li>Stroke order shown whenever you ask</li>
       <li>Four recognition levels, from Easy to Expert</li>
     </ul>
@@ -148,6 +163,7 @@
   <div class="ob-step" data-step="2" hidden>
     <h2>How it works</h2>
     <ol class="ob-list">
+      <li><strong>Pick a level</strong> — HSK 1 is free.</li>
       <li><strong>Watch</strong> — tap <em>Stroke order</em> to see the strokes.</li>
       <li><strong>Write</strong> — trace the current stroke on the grid.</li>
       <li><strong>Move on</strong> — each correct stroke advances by itself.</li>
@@ -171,6 +187,25 @@
   </div>
 </dialog>
 
+<dialog id="dlg-paywall" class="sheet paywall" aria-labelledby="pw-title">
+  <div class="sheet-head">
+    <h2 id="pw-title">Unlock all HSK levels</h2>
+    <button type="button" class="closebtn" data-close="dlg-paywall" aria-label="Close">×</button>
+  </div>
+  <p class="pw-lead" id="pw-lead">HSK 1 is free. One payment opens HSK 2–9.</p>
+  <ul class="pw-list">
+    <li><strong>2,700 more characters</strong> — HSK 2 to HSK 7–9</li>
+    <li><strong>9,969 more sentences</strong> — every example of HSK 2–9</li>
+    <li>All four recognition levels, stroke order and hints</li>
+    <li>Works offline, no account, no ads</li>
+    <li><strong>One payment, yours forever</strong></li>
+  </ul>
+  <div class="pw-price"><span class="pw-amount">€4.99</span><span class="pw-once">one-time</span></div>
+  <button id="pay-unlock" type="button" class="btn primary">Unlock everything</button>
+  <button id="pay-restore" type="button" class="btn pw-restore">Restore purchases</button>
+  <p class="small" id="pw-note">Prototype paywall — the button unlocks immediately. In the app the purchase goes through the App Store / Google Play via RevenueCat.</p>
+</dialog>
+
 <dialog id="dlg-options" class="sheet" aria-labelledby="opt-title">
   <div class="sheet-head">
     <h2 id="opt-title">Options</h2>
@@ -191,7 +226,7 @@
     <button id="opt-reset" type="button" class="btn">Reset progress</button>
     <button id="opt-tour" type="button" class="btn">Replay the tour</button>
   </div>
-  <p class="small opt-foot">HanziWrite 0.9.0 beta · <a href="licences.html">Licences</a> · <a href="about.html">About</a></p>
+  <p class="small opt-foot">HanziWrite 0.10.0 beta · <a href="licences.html">Licences</a> · <a href="about.html">About</a></p>
 </dialog>
 
 <dialog id="dlg-about" class="sheet" aria-labelledby="about-title">
@@ -200,20 +235,20 @@
     <button type="button" class="closebtn" data-close="dlg-about" aria-label="Close about">×</button>
   </div>
   <p>HanziWrite teaches you to write Chinese characters by hand: it shows the stroke order, then checks every stroke you draw for order, direction and shape.</p>
-  <p class="small">Version 0.9.0 beta — free to try.</p>
+  <p class="small">Version 0.10.0 beta — free to try. HSK 1 is free; HSK 2–9 unlock with one purchase.</p>
   <h3>Data and licences</h3>
   <ul class="about-list">
-    <li>Stroke data: <em>hanzi-writer-data</em>, Arphic Public License (excerpt of 33 characters, 26 December 2026)</li>
+    <li>Stroke data: <em>hanzi-writer-data</em>, Arphic Public License (3,000-character extract, 26 December 2026)</li>
+    <li>Character list: <em>HSK 3.0</em> (elkmovie/hsk30), MIT</li>
     <li>Stroke animation and matching: <em>hanzi-writer</em> 3.7.3, MIT</li>
-    <li>HSK glossary: <em>complete-hsk-vocabulary</em>, MIT; definitions <em>CC-CEDICT</em>, CC BY-SA 4.0</li>
-    <li>Example sentences: Tatoeba (CC BY 2.0 FR) or written for this project</li>
+    <li>Pinyin, glosses, sentences: project HSK lexicon (complete-hsk-vocabulary MIT, CC-CEDICT CC BY-SA 4.0, Tatoeba CC BY 2.0 FR)</li>
   </ul>
   <p class="small"><a href="licences.html">Full licences and attributions →</a></p>
   <p class="small">© 2026 FTL Lab · no account, no ads, no tracking.</p>
 </dialog>
 
 <script src="vendor/hanzi-writer.min.js"></script>
-<script src="data/hanzi-data.js"></script>
+<script src="data/hsk/meta.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
