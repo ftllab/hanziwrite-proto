@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HanziWrite — licences</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 18px 18px 40px; line-height: 1.5; font-size: 15px; }
+  .doc h1 { font-size: 22px; }
+  .doc h2 { font-size: 17px; margin-top: 26px; }
+  .doc pre { white-space: pre-wrap; background: #fbf7ee; border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 12px; overflow-x: auto; }
+  .doc a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>HanziWrite — licences et attributions</h1>
+  <p>Prototype de test (26/12/2026). Les données de tracé embarquées sont un <strong>extrait de 33 caractères</strong>
+     du jeu hanzi-writer-data : le contenu de chaque caractère est repris tel quel, les autres caractères
+     du jeu d'origine ne sont pas embarqués. Jeu complet, sous les mêmes termes :
+     <a href="https://github.com/chanind/hanzi-writer-data">chanind/hanzi-writer-data</a>.</p>
+
+  <h2>Données de tracé — hanzi-writer-data</h2>
+  <p>Source : <a href="https://github.com/chanind/hanzi-writer-data">chanind/hanzi-writer-data</a>,
+     dérivé de <a href="https://github.com/skishore/makemeahanzi">skishore/makemeahanzi</a>.
+     Licence : Arphic Public License (APL). Extrait fait le 26/12/2026 (sélection des 33 caractères du
+     prototype, données inchangées). Le texte complet de la licence est repris ci-dessous.</p>
+  <pre id="apl">Chargement…</pre>
+
+  <h2>Bibliothèque de rendu — hanzi-writer 3.7.3</h2>
+  <p>© 2014 David Chanin — licence MIT. Texte complet : <a href="vendor/HANZI_WRITER_MIT.txt">HANZI_WRITER_MIT.txt</a>.</p>
+
+  <h2>Lexique HSK (pinyin, tons, gloses, phrases)</h2>
+  <p>Source primaire : <a href="https://github.com/drkameleon/complete-hsk-vocabulary">drkameleon/complete-hsk-vocabulary</a>
+     — licence MIT, © 2026 Yanis Zafirópulos
+     (<a href="vendor/COMPLETE_HSK_VOCABULARY_MIT.txt">texte de la licence</a>).
+     Définitions issues de <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>
+     (© MDBG, licence CC BY-SA 4.0) ; les gloses adaptées dans ce prototype restent sous CC BY-SA 4.0.</p>
+
+  <h2>Phrases d'exemple — Tatoeba</h2>
+  <p>Sept des dix phrases du prototype sont des phrases <a href="https://tatoeba.org">Tatoeba</a>
+     (licence CC BY 2.0 FR) ; les trois autres ont été générées par le projet.</p>
+  <ul>
+    <li>你好。 — Tatoeba #4857568, musclegirlxyp</li>
+    <li>请坐。 — Tatoeba #5780574, verdastelo9604</li>
+    <li>早上好。 — Tatoeba #2193615, Kiwi</li>
+    <li>明天见。 — Tatoeba #4879134, musclegirlxyp</li>
+    <li>我不知道。 — Tatoeba #10, Sprachprofi</li>
+    <li>我去学校。 — Tatoeba #4878932, musclegirlxyp</li>
+    <li>请开门。 — Tatoeba #794003, fucongcong</li>
+  </ul>
+
+  <p style="margin-top:28px"><a href="index.html">← Retour</a></p>
+</div>
+<script>
+  fetch('vendor/ARPHICPL.TXT').then(function (r) { return r.text(); })
+    .then(function (t) { document.getElementById('apl').textContent = t; })
+    .catch(function () { document.getElementById('apl').textContent = 'Voir vendor/ARPHICPL.TXT'; });
+</script>
+</body>
+</html>

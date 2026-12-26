@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>HanziWrite — prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="seal">字</span><span class="name">HanziWrite</span><em>prototype</em></div>
+</header>
+
+<main>
+  <section class="card" aria-live="polite">
+    <div class="tabs" role="tablist" aria-label="Practice mode">
+      <button id="tab-chars" class="tab active" role="tab" aria-selected="true">Characters</button>
+      <button id="tab-sentences" class="tab" role="tab" aria-selected="false">Sentences</button>
+    </div>
+
+    <div class="levels" id="levels" role="group" aria-label="Recognition strictness">
+      <span class="levels-label">Recognition</span>
+      <button type="button" class="lvl" data-level="easy">Easy</button>
+      <button type="button" class="lvl active" data-level="normal">Normal</button>
+      <button type="button" class="lvl" data-level="strict">Strict</button>
+      <button type="button" class="lvl" data-level="expert">Expert</button>
+    </div>
+
+    <div id="headword" class="headword">
+      <div class="reading"><span id="pinyin">yī</span><span class="sep">·</span><span id="meaning">One</span><span id="tonebadge" class="tonebadge">1st tone</span></div>
+      <h1 id="char" lang="zh">一</h1>
+    </div>
+
+    <div id="sentblock" class="sentblock" hidden>
+      <div id="sent-hanzi" class="sent-hanzi" lang="zh"></div>
+      <div class="sent-sub"><span id="sent-pinyin"></span><span class="sep">·</span><span id="sent-meaning"></span></div>
+    </div>
+
+    <div class="board" id="board">
+      <div id="writer"></div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <p id="message" class="message">Write the character, stroke by stroke.</p>
+
+    <div class="actions">
+      <button id="btn-animate" class="btn">Stroke order</button>
+      <button id="btn-hint" class="btn">Hint</button>
+      <button id="btn-reset" class="btn">Restart</button>
+    </div>
+    <button id="btn-next" class="btn primary" hidden>Next character →</button>
+  </section>
+
+  <nav id="chips" class="chips" aria-label="Characters"></nav>
+
+  <div class="legend" aria-label="Tone colours">
+    <span style="color:#D32F2F">ā</span>
+    <span style="color:#A85D00">á</span>
+    <span style="color:#2E6B32">ǎ</span>
+    <span style="color:#1976D2">à</span>
+    <span style="color:#757575">a</span>
+  </div>
+</main>
+
+<footer class="foot">
+  Prototype · 12 HSK 1 characters · 10 short sentences ·
+  <a href="licences.html">Licences</a>
+</footer>
+
+<script src="vendor/hanzi-writer.min.js"></script>
+<script src="data/hanzi-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
