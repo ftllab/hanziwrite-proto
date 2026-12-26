@@ -29,8 +29,19 @@
     strict: { leniency: 0.75, avg: 350, hint: 3 },
     expert: { leniency: 0.6,  avg: 350, hint: false }
   };
+  var VERSION = '0.9.0';
   var level = 'normal';
-  try { var savedLevel = localStorage.getItem('hanziwrite_proto_level'); if (LEVELS[savedLevel]) { level = savedLevel; } } catch (e) {}
+  var toneOn = true;
+  var onboarded = false;
+  var currentTone = 0;
+  try {
+    var savedLevel = localStorage.getItem('hanziwrite_proto_level');
+    if (LEVELS[savedLevel]) { level = savedLevel; }
+    toneOn = localStorage.getItem('hanziwrite_proto_tone') !== '0';
+    onboarded = localStorage.getItem('hanziwrite_proto_onboarded') === '1';
+  } catch (e) {}
+
+  function saveSetting(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   function quizOptions() {
     var L = LEVELS[level] || LEVELS.normal;
@@ -51,7 +62,7 @@
   /* Palette de tons des apps FTL (ToneColorService, préréglage « intuitive ») */
   var TONE_COLORS = { 1: '#D32F2F', 2: '#A85D00', 3: '#2E6B32', 4: '#1976D2', 0: '#757575', 5: '#757575' };
   var TONE_NAMES = { 1: '1st tone', 2: '2nd tone', 3: '3rd tone', 4: '4th tone', 0: 'neutral tone', 5: 'neutral tone' };
-  function toneColor(t) { return TONE_COLORS[t] || TONE_COLORS[5]; }
+  function toneColor(t) { if (!toneOn) { return '#23292f'; } return TONE_COLORS[t] || TONE_COLORS[5]; }
 
   function applyTone(tone) {
     var tc = toneColor(tone);
@@ -165,6 +176,7 @@
   }
 
   function loadCharIntoWriter(ch, tone) {
+    currentTone = tone;
     var tc = applyTone(tone);
     if (!writer) {
       makeWriter(ch, boardSize(), tc);
@@ -362,16 +374,142 @@
     });
   }
 
+  function setLevel(v) {
+    if (!LEVELS[v] || v === level) { return; }
+    level = v;
+    saveSetting('hanziwrite_proto_level', v);
+    renderLevels();
+    syncOptions();
+    if (animating) { return; }
+    if (mode === 'sentences' && sentComplete) { return; }
+    startQuiz();
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll('#levels .lvl'), function (b) {
     b.addEventListener('click', function () {
       if (animating) { return; }
-      var v = b.getAttribute('data-level');
-      if (!LEVELS[v] || v === level) { return; }
-      level = v;
-      try { localStorage.setItem('hanziwrite_proto_level', v); } catch (e) {}
-      renderLevels();
-      if (mode === 'sentences' && sentComplete) { return; }
-      startQuiz();
+      setLevel(b.getAttribute('data-level'));
+    });
+  });
+
+  /* --- Réglages, onboarding, à propos --- */
+  var dlgOnboarding = el('dlg-onboarding');
+  var dlgOptions = el('dlg-options');
+  var dlgAbout = el('dlg-about');
+  var obStep = 1;
+
+  function openDialog(d) {
+    if (!d || d.open) { return; }
+    if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); }
+  }
+  function closeDialog(d) {
+    if (!d) { return; }
+    if (d.close) { d.close(); } else { d.removeAttribute('open'); }
+  }
+
+  function syncOptions() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="opt-level"]'), function (r) {
+      r.checked = (r.value === level);
+    });
+    el('opt-tone').checked = toneOn;
+  }
+
+  el('btn-options').addEventListener('click', function () {
+    syncOptions();
+    openDialog(dlgOptions);
+  });
+
+  el('btn-about').addEventListener('click', function () {
+    openDialog(dlgAbout);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="opt-level"]'), function (r) {
+    r.addEventListener('change', function () { if (r.checked) { setLevel(r.value); } });
+  });
+
+  el('opt-tone').addEventListener('change', function () {
+    toneOn = el('opt-tone').checked;
+    saveSetting('hanziwrite_proto_tone', toneOn ? '1' : '0');
+    document.body.classList.toggle('mono', !toneOn);
+    applyTone(currentTone);
+    if (writer) { writer.updateColor('strokeColor', toneColor(currentTone)); }
+    renderChips();
+    if (mode === 'sentences') { renderSentence(); }
+  });
+
+  el('opt-reset').addEventListener('click', function () {
+    if (!window.confirm('Reset all progress? This clears the characters and sentences marked as done.')) { return; }
+    doneSet.clear();
+    sentDone.clear();
+    saveSet('hanziwrite_proto_done', doneSet);
+    saveSet('hanziwrite_proto_sentences', sentDone);
+    renderChips();
+    if (mode === 'sentences') { renderSentence(); }
+    setMessage('Progress reset. Ready to write again.');
+  });
+
+  el('opt-tour').addEventListener('click', function () {
+    closeDialog(dlgOptions);
+    openOnboarding();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
+    b.addEventListener('click', function () { closeDialog(el(b.getAttribute('data-close'))); });
+  });
+
+  [dlgOnboarding, dlgOptions, dlgAbout].forEach(function (d) {
+    if (!d) { return; }
+    d.addEventListener('click', function (e) { if (e.target === d) { closeDialog(d); } });
+  });
+
+  /* Onboarding */
+  function renderDots() {
+    var dots = el('ob-dots');
+    dots.innerHTML = '';
+    for (var i = 1; i <= 3; i++) {
+      var s = document.createElement('i');
+      if (i === obStep) { s.className = 'on'; }
+      dots.appendChild(s);
+    }
+  }
+
+  function showObStep(n) {
+    obStep = n;
+    Array.prototype.forEach.call(dlgOnboarding.querySelectorAll('.ob-step'), function (st) {
+      st.hidden = st.getAttribute('data-step') !== String(n);
+    });
+    el('ob-next').textContent = n === 3 ? 'Start writing' : 'Next →';
+    el('ob-skip').hidden = (n === 3);
+    renderDots();
+  }
+
+  function openOnboarding() {
+    showObStep(1);
+    openDialog(dlgOnboarding);
+  }
+
+  function finishOnboarding() {
+    onboarded = true;
+    saveSetting('hanziwrite_proto_onboarded', '1');
+    closeDialog(dlgOnboarding);
+  }
+
+  el('ob-next').addEventListener('click', function () {
+    if (obStep < 3) { showObStep(obStep + 1); } else { finishOnboarding(); }
+  });
+
+  el('ob-skip').addEventListener('click', finishOnboarding);
+
+  dlgOnboarding.addEventListener('close', function () {
+    if (!onboarded) { onboarded = true; saveSetting('hanziwrite_proto_onboarded', '1'); }
+  });
+
+  Array.prototype.forEach.call(dlgOnboarding.querySelectorAll('.ob-level'), function (b) {
+    b.addEventListener('click', function () {
+      setLevel(b.getAttribute('data-ob-level'));
+      Array.prototype.forEach.call(dlgOnboarding.querySelectorAll('.ob-level'), function (x) {
+        x.classList.toggle('active', x === b);
+      });
     });
   });
 
@@ -414,12 +552,30 @@
     }, 260);
   });
 
+  document.body.classList.toggle('mono', !toneOn);
   renderLevels();
+  syncOptions();
 
   /* --- Démarrage --- */
   if (!META.length) {
     setMessage('No character data.', 'warn');
   } else {
     selectChar(0);
+    if (!onboarded) { openOnboarding(); }
   }
+
+  /* Accroche de test */
+  window.HanziWrite = {
+    version: VERSION,
+    levels: LEVELS,
+    toneColor: toneColor,
+    setLevel: setLevel,
+    getState: function () {
+      return {
+        mode: mode, char: META[cIdx] ? META[cIdx].char : null, cIdx: cIdx, sIdx: sIdx, pos: pos,
+        done: done, sentComplete: sentComplete, level: level, toneOn: toneOn, onboarded: onboarded,
+        currentStroke: currentStroke
+      };
+    }
+  };
 })();

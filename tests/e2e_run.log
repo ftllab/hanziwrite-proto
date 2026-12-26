@@ -1,0 +1,77 @@
+PASS http 200: /
+PASS http 200: /index.html
+PASS http 200: /about.html
+PASS http 200: /licences.html
+PASS http 200: /robots.txt
+PASS http 200: /sitemap.xml
+PASS http 200: /manifest.webmanifest
+PASS http 200: /assets/og-image.png
+PASS http 200: /assets/icon-192.png
+PASS http 200: /assets/icon-512.png
+PASS http 200: /assets/apple-touch-icon.png
+PASS http 200: /assets/favicon.svg
+PASS http 200: /assets/favicon-32.png
+PASS robots.txt references sitemap
+PASS sitemap.xml has 3 urls
+PASS manifest parses, standalone, 2+ icons
+PASS page title
+PASS no horizontal overflow on 390x844
+PASS onboarding opens on fresh visit
+PASS onboarding step 1 visible, step 2 hidden
+PASS fresh state: 一, normal level, not onboarded
+PASS onboarding next -> step 2
+PASS onboarding next -> step 3, button says Start writing
+PASS onboarding level pick sets Expert
+PASS onboarding closes, flag saved
+PASS level persisted to localStorage
+PASS dialog closed after onboarding, quiz ready
+PASS quick level button sets Normal
+PASS aria-pressed reflects level
+PASS touch stroke 一 accepted, char done
+PASS message after 一
+PASS bar at 100%
+PASS Next button visible
+PASS done flag saved
+PASS Next moves to 二
+PASS wrong stroke refused, message
+PASS wrong stroke leaves quiz at stroke 0
+PASS Hint button message
+PASS Stroke order animation starts
+PASS animation returns to quiz
+PASS backwards stroke refused with its own message
+PASS Easy accepts half stroke
+PASS Expert refuses half stroke
+PASS options dialog opens
+PASS options radio reflects current level
+PASS tone checkbox checked by default
+PASS tone colours off -> body.mono
+PASS toneColor() returns ink when off
+PASS tone setting saved
+PASS after reload: no onboarding
+PASS after reload: level and tone persisted
+PASS after reload: mono class restored
+PASS after reload: done set kept
+PASS tone colours back on
+PASS reset progress clears storage
+PASS reset leaves no done dot
+PASS Replay the tour reopens onboarding at step 1
+PASS Skip closes onboarding
+PASS about dialog opens with data/licence text
+PASS about dialog links to licences page
+PASS Sentences tab: sentence 你好。
+PASS sentence first message
+PASS sentence keeps both characters visible (no masking)
+PASS sentence advances to 好
+PASS sentence complete message
+PASS sentence done saved
+PASS Next sentence button visible
+PASS Next sentence -> 请坐。
+PASS rotation keeps sentence and no JS error
+PASS every button has a visible name or aria-label
+PASS licences page: title
+PASS licences page: Arphic text loaded from file
+PASS licences page: 7 Tatoeba attributions
+PASS about page: h1 and content
+PASS no JS errors or console errors during the whole run
+
+75 passed, 0 failed

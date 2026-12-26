@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About HanziWrite — how the stroke check works</title>
+<meta name="description" content="How HanziWrite checks each stroke of a Chinese character: order, direction and shape. Recognition levels, data sources and licences.">
+<link rel="canonical" href="https://ftllab.github.io/hanziwrite-proto/about.html">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="brandlink" href="./" aria-label="HanziWrite home"><span class="seal">字</span><span class="name">HanziWrite</span></a><em>beta</em></div>
+  <div class="top-actions">
+    <a class="iconbtn" href="./" aria-label="Back to the app" title="Back to the app"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+<main class="prose">
+  <h1>About HanziWrite</h1>
+  <p>HanziWrite is a handwriting trainer for Chinese characters. You pick a character, watch its stroke order if you need to, then write it on the grid with your finger, a pen or a mouse. Each stroke is checked as you draw it, so a wrong stroke is caught immediately.</p>
+
+  <h2>How the stroke check works</h2>
+  <p>A character is stored as a list of strokes. Each stroke has a reference path — the <em>median</em> — from its start point to its end point. When you draw a stroke, HanziWrite compares it with the expected stroke of the character:</p>
+  <ul>
+    <li><strong>Order</strong> — the stroke you draw must match the next stroke expected. If it matches a later stroke better, it is refused.</li>
+    <li><strong>Direction</strong> — the start and the end of your stroke must be near the start and the end of the reference stroke. Drawing backwards is refused with its own message.</li>
+    <li><strong>Shape</strong> — the average distance to the reference path, the direction of the stroke and the length must be within limits.</li>
+  </ul>
+  <p>Nothing is sent anywhere: the check runs entirely in the browser against the character data shipped with the page.</p>
+
+  <h2>Recognition levels</h2>
+  <p>The same check is used at four levels, from forgiving to strict:</p>
+  <ul>
+    <li><strong>Easy</strong> — a forgiving match, for first tries.</li>
+    <li><strong>Normal</strong> — the recommended default.</li>
+    <li><strong>Strict</strong> — a closer match is required.</li>
+    <li><strong>Expert</strong> — the strictest match, and no automatic hint after a missed stroke.</li>
+  </ul>
+  <p>A hint can always be asked for with the <em>Hint</em> button, and the full stroke order with <em>Stroke order</em>.</p>
+
+  <h2>What is in this version (0.9.0 beta)</h2>
+  <ul>
+    <li>12 HSK 1 characters: 一 二 三 人 大 小 不 好 你 我 写 学</li>
+    <li>10 short sentences, written one character at a time</li>
+    <li>Tone colours: 1st tone red, 2nd amber, 3rd green, 4th blue</li>
+    <li>Progress kept on your device; no account, no ads, no tracking</li>
+  </ul>
+
+  <h2>Data and licences</h2>
+  <ul>
+    <li>Stroke data: <em>hanzi-writer-data</em> — Arphic Public License. This page uses an excerpt of 33 characters (26 December 2026); the full set is available at the link on the <a href="licences.html">licences page</a>.</li>
+    <li>Stroke animation and matching: <em>hanzi-writer</em> 3.7.3 — MIT.</li>
+    <li>HSK glossary: <em>complete-hsk-vocabulary</em> — MIT; definitions from <em>CC-CEDICT</em> — CC BY-SA 4.0.</li>
+    <li>Example sentences: Tatoeba (CC BY 2.0 FR) or written for this project.</li>
+  </ul>
+  <p><a href="licences.html">Full licences and attributions →</a></p>
+
+  <h2>Privacy</h2>
+  <p>HanziWrite has no account, no advertising and no analytics. Your progress and settings are stored only in your browser (local storage).</p>
+
+  <p class="small">© 2026 FTL Lab · HanziWrite 0.9.0 beta</p>
+</main>
+
+<footer class="foot">
+  <a href="./">Open HanziWrite</a> · <a href="licences.html">Licences</a>
+</footer>
+</body>
+</html>

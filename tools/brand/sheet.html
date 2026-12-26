@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #23292f; }
+  .icon { display: inline-flex; align-items: center; justify-content: center;
+          background: #b5452f; color: #fff7ec; font-family: "Songti SC", "STSong", serif; line-height: 1; position: relative; }
+  .icon::after { content: ""; position: absolute; inset: 5%; border-radius: inherit; border: 1px solid rgba(255,247,236,.28); }
+  #i512 { width: 512px; height: 512px; border-radius: 112px; font-size: 330px; padding-top: 12px; }
+  #i192 { width: 192px; height: 192px; border-radius: 42px; font-size: 124px; padding-top: 5px; }
+  #i180 { width: 180px; height: 180px; border-radius: 40px; font-size: 116px; padding-top: 5px; }
+  #i32  { width: 32px;  height: 32px;  border-radius: 7px;  font-size: 21px; }
+  #og { width: 1200px; height: 630px; background: #f6f1e6; position: relative; overflow: hidden; }
+  #og .seal { position: absolute; left: 80px; top: 76px; width: 64px; height: 64px; border-radius: 14px; font-size: 40px; }
+  #og .brand { position: absolute; left: 158px; top: 88px; font-size: 34px; font-weight: 700; letter-spacing: .01em; }
+  #og h1 { position: absolute; left: 80px; top: 190px; width: 620px; margin: 0; font-size: 58px; line-height: 1.12; letter-spacing: -0.01em; }
+  #og .sub { position: absolute; left: 80px; top: 420px; width: 620px; font-size: 24px; line-height: 1.4; color: #5f5749; }
+  #og .url { position: absolute; left: 80px; bottom: 56px; font-size: 22px; color: #8a8171; letter-spacing: .01em; }
+  #og .grid { position: absolute; right: 70px; top: 95px; width: 380px; height: 440px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #og .cell { position: relative; background: #fffdf8; border: 1px solid #e2d8c5; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: "Songti SC", "STSong", serif; font-size: 148px; line-height: 1; }
+  #og .cell::before { content: ""; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 1px; background: rgba(181,69,47,.16); }
+  #og .cell::after { content: ""; position: absolute; top: 50%; left: 10px; right: 10px; height: 1px; background: rgba(181,69,47,.16); }
+  #og .c1 { color: #D32F2F; } #og .c2 { color: #A85D00; } #og .c3 { color: #2E6B32; } #og .c4 { color: #1976D2; }
+</style></head>
+<body>
+  <div id="i512" class="icon">字</div>
+  <div id="i192" class="icon">字</div>
+  <div id="i180" class="icon">字</div>
+  <div id="i32" class="icon">字</div>
+  <div id="og">
+    <div class="seal icon">字</div>
+    <div class="brand">HanziWrite</div>
+    <h1>Learn to write Chinese characters, stroke by stroke.</h1>
+    <div class="sub">Real stroke check: order, direction and shape — 12 characters and 10 sentences to start.</div>
+    <div class="url">ftllab.github.io/hanziwrite-proto</div>
+    <div class="grid">
+      <div class="cell c1" lang="zh">一</div>
+      <div class="cell c2" lang="zh">学</div>
+      <div class="cell c3" lang="zh">你</div>
+      <div class="cell c4" lang="zh">大</div>
+    </div>
+  </div>
+</body></html>

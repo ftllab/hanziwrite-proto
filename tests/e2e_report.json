@@ -1,0 +1,383 @@
+{
+  "total": 75,
+  "passed": 75,
+  "failed": 0,
+  "results": [
+    {
+      "name": "http 200: /",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /index.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /about.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /licences.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /robots.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /sitemap.xml",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /manifest.webmanifest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /assets/og-image.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /assets/icon-192.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /assets/icon-512.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /assets/apple-touch-icon.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /assets/favicon.svg",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http 200: /assets/favicon-32.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "robots.txt references sitemap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap.xml has 3 urls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest parses, standalone, 2+ icons",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "page title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow on 390x844",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding opens on fresh visit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding step 1 visible, step 2 hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fresh state: 一, normal level, not onboarded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding next -> step 2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding next -> step 3, button says Start writing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding level pick sets Expert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding closes, flag saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "level persisted to localStorage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dialog closed after onboarding, quiz ready",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "quick level button sets Normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aria-pressed reflects level",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "touch stroke 一 accepted, char done",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "message after 一",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bar at 100%",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Next button visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "done flag saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Next moves to 二",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong stroke refused, message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong stroke leaves quiz at stroke 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Hint button message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Stroke order animation starts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "animation returns to quiz",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backwards stroke refused with its own message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Easy accepts half stroke",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Expert refuses half stroke",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "options dialog opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "options radio reflects current level",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tone checkbox checked by default",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tone colours off -> body.mono",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "toneColor() returns ink when off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tone setting saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after reload: no onboarding",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after reload: level and tone persisted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after reload: mono class restored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after reload: done set kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tone colours back on",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset progress clears storage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset leaves no done dot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Replay the tour reopens onboarding at step 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Skip closes onboarding",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "about dialog opens with data/licence text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "about dialog links to licences page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sentences tab: sentence 你好。",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence first message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence keeps both characters visible (no masking)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence advances to 好",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence complete message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sentence done saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Next sentence button visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Next sentence -> 请坐。",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rotation keeps sentence and no JS error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every button has a visible name or aria-label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "licences page: title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "licences page: Arphic text loaded from file",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "licences page: 7 Tatoeba attributions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "about page: h1 and content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JS errors or console errors during the whole run",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "when": "2026-12-26 17:52:00"
+}

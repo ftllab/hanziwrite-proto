@@ -3,12 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<title>HanziWrite — prototype</title>
+<title>HanziWrite — learn to write Chinese characters, stroke by stroke</title>
+<meta name="description" content="Practise Chinese handwriting with a real stroke check: order, direction and shape. 12 HSK 1 characters and 10 short sentences, tone colours, four levels from Easy to Expert. Free.">
+<link rel="canonical" href="https://ftllab.github.io/hanziwrite-proto/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HanziWrite">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HanziWrite">
+<meta property="og:title" content="HanziWrite — learn to write Chinese characters, stroke by stroke">
+<meta property="og:description" content="Write Chinese characters by hand and get every stroke checked — order, direction, shape. 12 HSK 1 characters and 10 short sentences, free on the web.">
+<meta property="og:url" content="https://ftllab.github.io/hanziwrite-proto/">
+<meta property="og:image" content="https://ftllab.github.io/hanziwrite-proto/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HanziWrite — learn to write Chinese characters, stroke by stroke">
+<meta name="twitter:description" content="Write Chinese characters by hand and get every stroke checked — order, direction, shape.">
+<meta name="twitter:image" content="https://ftllab.github.io/hanziwrite-proto/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "HanziWrite",
+  "url": "https://ftllab.github.io/hanziwrite-proto/",
+  "description": "Handwriting trainer for Chinese characters: stroke order, stroke direction and stroke shape checked as you write. 12 HSK 1 characters and 10 short sentences.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "creator": { "@type": "Organization", "name": "FTL Lab" },
+  "version": "0.9.0"
+}
+</script>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="seal">字</span><span class="name">HanziWrite</span><em>prototype</em></div>
+  <div class="brand"><a class="brandlink" href="./" aria-label="HanziWrite home"><span class="seal">字</span><span class="name">HanziWrite</span></a><em>beta</em></div>
+  <div class="top-actions">
+    <button id="btn-options" class="iconbtn" type="button" aria-label="Options" title="Options">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    </button>
+    <button id="btn-about" class="iconbtn" type="button" aria-label="About HanziWrite" title="About">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -53,7 +104,7 @@
 
   <nav id="chips" class="chips" aria-label="Characters"></nav>
 
-  <div class="legend" aria-label="Tone colours">
+  <div class="legend" id="legend" aria-label="Tone colours">
     <span style="color:#D32F2F">ā</span>
     <span style="color:#A85D00">á</span>
     <span style="color:#2E6B32">ǎ</span>
@@ -62,10 +113,104 @@
   </div>
 </main>
 
+<section class="landing" aria-labelledby="landing-title">
+  <h2 id="landing-title">Learn to write Chinese characters, stroke by stroke</h2>
+  <p>HanziWrite is a handwriting trainer for Chinese characters. Pick a character, watch its stroke order, then write it on the grid with your finger or a pen. Every stroke is checked for order, direction and shape, so a wrong stroke is caught as it happens — not after the page is done.</p>
+  <h3>What is in this version</h3>
+  <ul>
+    <li><strong>12 HSK 1 characters</strong> — 一 二 三 人 大 小 不 好 你 我 写 学</li>
+    <li><strong>10 short sentences</strong>, written one character at a time with the next character highlighted</li>
+    <li><strong>Tone colours</strong> — each character is read in the colour of its tone (1st red, 2nd amber, 3rd green, 4th blue)</li>
+    <li><strong>Stroke order</strong> shown on demand, with a hint after a missed stroke</li>
+    <li><strong>Four recognition levels</strong> — Easy, Normal, Strict, Expert</li>
+    <li>Works on a phone, tablet or computer — no account, no ads, no tracking</li>
+  </ul>
+  <h3>How the stroke check works</h3>
+  <p>The check compares the stroke you draw with the reference stroke of the character: where it starts, where it ends, the order it comes in and the path it follows. Drawing a stroke backwards, out of order or in the wrong shape is refused with a message telling you why. Recognition does not use a camera or a model — it runs entirely in the browser.</p>
+</section>
+
 <footer class="foot">
-  Prototype · 12 HSK 1 characters · 10 short sentences ·
-  <a href="licences.html">Licences</a>
+  HanziWrite 0.9.0 beta · 12 HSK 1 characters · 10 short sentences ·
+  <a href="licences.html">Licences</a> · <a href="about.html">About</a>
 </footer>
+
+<dialog id="dlg-onboarding" class="sheet onboarding" aria-labelledby="ob-title">
+  <div class="ob-step" data-step="1">
+    <div class="ob-art"><span class="seal big">字</span></div>
+    <h2 id="ob-title">Write Chinese characters by hand</h2>
+    <p>HanziWrite checks every stroke you draw — order, direction and shape — the way a teacher would.</p>
+    <ul class="ob-list">
+      <li>12 HSK 1 characters and 10 short sentences</li>
+      <li>Stroke order shown whenever you ask</li>
+      <li>Four recognition levels, from Easy to Expert</li>
+    </ul>
+  </div>
+  <div class="ob-step" data-step="2" hidden>
+    <h2>How it works</h2>
+    <ol class="ob-list">
+      <li><strong>Watch</strong> — tap <em>Stroke order</em> to see the strokes.</li>
+      <li><strong>Write</strong> — trace the current stroke on the grid.</li>
+      <li><strong>Move on</strong> — each correct stroke advances by itself.</li>
+    </ol>
+    <p class="small">Sentences work the same way: one character at a time, the current character highlighted.</p>
+  </div>
+  <div class="ob-step" data-step="3" hidden>
+    <h2>Choose your strictness</h2>
+    <p>How closely must a stroke match? You can change this later in Options.</p>
+    <div class="ob-levels">
+      <button type="button" class="ob-level" data-ob-level="easy"><strong>Easy</strong><small>Forgiving — for first tries</small></button>
+      <button type="button" class="ob-level active" data-ob-level="normal"><strong>Normal</strong><small>Recommended</small></button>
+      <button type="button" class="ob-level" data-ob-level="strict"><strong>Strict</strong><small>Closer match required</small></button>
+      <button type="button" class="ob-level" data-ob-level="expert"><strong>Expert</strong><small>No automatic hints</small></button>
+    </div>
+  </div>
+  <div class="ob-foot">
+    <button id="ob-skip" type="button" class="linkbtn">Skip</button>
+    <span id="ob-dots" class="ob-dots" aria-hidden="true"></span>
+    <button id="ob-next" type="button" class="btn primary ob-next">Next →</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-options" class="sheet" aria-labelledby="opt-title">
+  <div class="sheet-head">
+    <h2 id="opt-title">Options</h2>
+    <button type="button" class="closebtn" data-close="dlg-options" aria-label="Close options">×</button>
+  </div>
+  <fieldset class="opt-group">
+    <legend>Recognition strictness</legend>
+    <label class="opt-radio"><input type="radio" name="opt-level" value="easy"><span><strong>Easy</strong><small>Forgiving — good for first tries</small></span></label>
+    <label class="opt-radio"><input type="radio" name="opt-level" value="normal"><span><strong>Normal</strong><small>Recommended</small></span></label>
+    <label class="opt-radio"><input type="radio" name="opt-level" value="strict"><span><strong>Strict</strong><small>Closer match required</small></span></label>
+    <label class="opt-radio"><input type="radio" name="opt-level" value="expert"><span><strong>Expert</strong><small>Strictest match, no automatic hints</small></span></label>
+  </fieldset>
+  <div class="opt-row">
+    <span><strong>Colour strokes by tone</strong><small>Tone colours on the character, pinyin and progress bar</small></span>
+    <label class="switch"><input id="opt-tone" type="checkbox" checked aria-label="Colour strokes by tone"><span class="slider"></span></label>
+  </div>
+  <div class="opt-actions">
+    <button id="opt-reset" type="button" class="btn">Reset progress</button>
+    <button id="opt-tour" type="button" class="btn">Replay the tour</button>
+  </div>
+  <p class="small opt-foot">HanziWrite 0.9.0 beta · <a href="licences.html">Licences</a> · <a href="about.html">About</a></p>
+</dialog>
+
+<dialog id="dlg-about" class="sheet" aria-labelledby="about-title">
+  <div class="sheet-head">
+    <h2 id="about-title">About HanziWrite</h2>
+    <button type="button" class="closebtn" data-close="dlg-about" aria-label="Close about">×</button>
+  </div>
+  <p>HanziWrite teaches you to write Chinese characters by hand: it shows the stroke order, then checks every stroke you draw for order, direction and shape.</p>
+  <p class="small">Version 0.9.0 beta — free to try.</p>
+  <h3>Data and licences</h3>
+  <ul class="about-list">
+    <li>Stroke data: <em>hanzi-writer-data</em>, Arphic Public License (excerpt of 33 characters, 26 December 2026)</li>
+    <li>Stroke animation and matching: <em>hanzi-writer</em> 3.7.3, MIT</li>
+    <li>HSK glossary: <em>complete-hsk-vocabulary</em>, MIT; definitions <em>CC-CEDICT</em>, CC BY-SA 4.0</li>
+    <li>Example sentences: Tatoeba (CC BY 2.0 FR) or written for this project</li>
+  </ul>
+  <p class="small"><a href="licences.html">Full licences and attributions →</a></p>
+  <p class="small">© 2026 FTL Lab · no account, no ads, no tracking.</p>
+</dialog>
 
 <script src="vendor/hanzi-writer.min.js"></script>
 <script src="data/hanzi-data.js"></script>
